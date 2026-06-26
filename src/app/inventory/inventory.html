@@ -1,0 +1,50 @@
+<section class="panel">
+  <div class="panel-head">
+    <h3>All Products</h3>
+    <div class="search-box small">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M21 21l-4.3-4.3" />
+      </svg>
+      <input type="text" placeholder="Search product" />
+    </div>
+  </div>
+
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Product ID</th>
+          <th>Product Name</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Stock</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of items()">
+          <td>#{{ item._id.slice(-4) }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.category }}</td>
+          <td>{{ item.description }}</td>
+          <td>
+            <div class="stock-cell">
+              <span>{{ item.quantity }} pcs</span>
+              <div class="bar"><div class="bar-fill" [style.width.%]="(item.quantity / maxQuantity()) * 100"></div></div>
+            </div>
+          </td>
+          <td>
+            <span class="badge" [class.success]="item.quantity > 0" [class.danger]="item.quantity === 0">
+              {{ item.quantity > 0 ? 'Available' : 'Out of Stock' }}
+            </span>
+          </td>
+        </tr>
+
+        <tr *ngIf="!items().length">
+          <td colspan="6" class="empty">No products yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

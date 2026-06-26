@@ -1,0 +1,119 @@
+<section class="stats-grid ">
+  <article class="stat-card">
+    <div class="stat-head">
+      <span class="stat-icon">📦</span>
+      <span>Total Availability</span>
+    </div>
+    <h2 class="stat-value">{{ totalStock() }} Items</h2>
+    <p class="stat-note">Current supply stock levels are constantly updated to ensure stock availability.</p>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-head">
+      <span class="stat-icon">🧾</span>
+      <span>Total Products</span>
+    </div>
+    <h2 class="stat-value">{{ totalProducts() }} Products</h2>
+    <p class="stat-note">Total number of distinct products currently tracked in the system.</p>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-head">
+      <span class="stat-icon">⚠️</span>
+      <span>Out of Stock</span>
+    </div>
+    <h2 class="stat-value">{{ outOfStock() }} Items</h2>
+    <p class="stat-note">Products that recently sold out or are unavailable in the system.</p>
+  </article>
+</section>
+
+<section class="charts-grid mt-2">
+  <article class="panel stock-overview">
+    <div class="panel-head">
+      <h3>Stock Overview</h3>
+    </div>
+    <svg viewBox="0 0 600 200" class="overview-chart" preserveAspectRatio="none">
+      <polyline
+        points="0,140 50,120 100,150 150,90 200,130 250,70 300,110 350,60 400,100 450,50 500,90 550,40 600,80"
+        fill="none"
+        stroke="#6C5CE7"
+        stroke-width="3"
+      />
+      <polygon
+        points="0,140 50,120 100,150 150,90 200,130 250,70 300,110 350,60 400,100 450,50 500,90 550,40 600,80 600,200 0,200"
+        fill="rgba(108,92,231,0.12)"
+      />
+    </svg>
+    <div class="month-labels">
+      <span *ngFor="let m of months">{{ m }}</span>
+    </div>
+  </article>
+
+  <article class="panel stock-distribution">
+    <div class="panel-head">
+      <h3>Stock Distribution</h3>
+    </div>
+    <div class="pie-wrap">
+      <div class="pie" [style.background]="pieGradient()"></div>
+    </div>
+    <ul class="legend">
+      <li *ngFor="let slice of categoryBreakdown()">
+        <span class="dot" [style.background]="slice.color"></span>
+        {{ slice.category }}
+        <strong>{{ slice.percent }}%</strong>
+      </li>
+      <li *ngIf="!categoryBreakdown().length" class="empty">No categories yet.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="panel product-overview" style="margin-top: 10px;">
+  <div class="panel-head">
+    <h3>Product Overview</h3>
+    <div class="search-box small">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M21 21l-4.3-4.3" />
+      </svg>
+      <input type="text" placeholder="Search product" />
+    </div>
+  </div>
+
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Product ID</th>
+          <th>Product Name</th>
+          <th>Category</th>
+          <th>Stock</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of items()">
+          <td>#{{ item._id.slice(-4) }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.category }}</td>
+          <td>
+            <div class="stock-cell">
+              <span>{{ item.quantity }} pcs</span>
+              <div class="bar"><div class="bar-fill" [style.width.%]="(item.quantity / maxQuantity()) * 100"></div></div>
+            </div>
+          </td>
+          <td>
+            <span class="badge" [class.success]="item.quantity > 0" [class.danger]="item.quantity === 0">
+              {{ item.quantity > 0 ? 'Available' : 'Out of Stock' }}
+            </span>
+          </td>
+          <td><a class="view-link" routerLink="/inventory">View Detail</a></td>
+        </tr>
+
+        <tr *ngIf="!items().length">
+          <td colspan="6" class="empty">No products yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
