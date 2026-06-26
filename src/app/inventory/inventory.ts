@@ -18,6 +18,8 @@ export class Inventory implements OnInit {
   readonly items = signal<InventoryItem[]>([]);
   readonly maxQuantity = computed(() => Math.max(1, ...this.items().map((item) => item.quantity)));
 
+  readonly isModalOpen = signal(false);
+
   constructor(
     private inventoryService: InventoryService
   ) { }
@@ -28,5 +30,13 @@ export class Inventory implements OnInit {
       .subscribe((res) => {
         this.items.set(res);
       });
+  }
+
+  openModal(): void {
+    this.isModalOpen.set(true);
+  }
+
+  closeModal(): void {
+    this.isModalOpen.set(false);
   }
 }
