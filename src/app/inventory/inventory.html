@@ -28,30 +28,32 @@
         <button class="modal-close" (click)="closeModal()">&times;</button>
       </div>
 
-      <form class="modal-form">
+    <form class="modal-form" (ngSubmit)="saveInventory()">
         <div class="form-field">
           <label>Product Name</label>
-          <input type="text" placeholder="Enter product name" />
+          <input type="text" name="name" [(ngModel)]="inventory.name" placeholder="Enter product name" />
         </div>
 
         <div class="form-field">
           <label>Category</label>
-          <input type="text" placeholder="Enter category" />
+          <input type="text" name="category" [(ngModel)]="inventory.category" placeholder="Enter category" />
         </div>
 
         <div class="form-field">
           <label>Description</label>
-          <textarea rows="3" placeholder="Enter description"></textarea>
+          <textarea rows="3" name="description" [(ngModel)]="inventory.description" placeholder="Enter description"></textarea>
         </div>
 
         <div class="form-field">
           <label>Stock</label>
-          <input type="number" placeholder="Enter stock quantity" />
+          <input type="number" name="quantity" [(ngModel)]="inventory.quantity"  placeholder="Enter stock quantity" />
         </div>
 
         <div class="modal-actions">
           <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Product</button>
+        <button type="submit" class="btn btn-primary">
+          Save Product
+        </button>
         </div>
       </form>
     </div>
@@ -67,24 +69,29 @@
           <th>Description</th>
           <th>Stock</th>
           <th>Status</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let item of items()">
-          <td>#{{ item._id.slice(-4) }}</td>
+          <td>#{{ item._id?.slice(-4) }}</td>
           <td>{{ item.name }}</td>
           <td>{{ item.category }}</td>
           <td>{{ item.description }}</td>
           <td>
             <div class="stock-cell">
               <span>{{ item.quantity }} pcs</span>
-              <div class="bar"><div class="bar-fill" [style.width.%]="(item.quantity / maxQuantity()) * 100"></div></div>
+              <!-- <div class="bar"><div class="bar-fill" [style.width.%]="(item.quantity / maxQuantity()) * 100"></div></div> -->
             </div>
           </td>
           <td>
             <span class="badge" [class.success]="item.quantity > 0" [class.danger]="item.quantity === 0">
               {{ item.quantity > 0 ? 'Available' : 'Out of Stock' }}
             </span>
+          </td>
+          <td>
+              <button class="btn btn-sm btn-outline-primary" style="background: none; border:none; cursor: pointer;" (click)="editInventory(item)">🖊</button>
+              <button class="btn btn-sm btn-outline-danger" style="background: none; border:none; cursor: pointer;" (click)="deleteInventory(item._id!)">🗑️</button>
           </td>
         </tr>
 
