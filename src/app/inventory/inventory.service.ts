@@ -22,8 +22,8 @@ export class InventoryService {
 
   constructor(private http: HttpClient) { }
 
-  getInventory(): Observable<InventoryItem[]> {
-    return this.http.get<InventoryItem[]>(this.apiUrl);
+  getInventory(search: string = ''): Observable<InventoryItem[]> {
+    return this.http.get<InventoryItem[]>(`${this.apiUrl}?search=${search}`);
   }
 
   addInventory(data: InventoryItem): Observable<InventoryItem> {

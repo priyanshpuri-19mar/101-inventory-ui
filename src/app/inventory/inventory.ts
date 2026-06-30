@@ -33,6 +33,7 @@ export class Inventory implements OnInit {
 
   isEditMode = false;
   selectedId = '';
+  searchTerm = '';
 
   constructor(private inventoryService: InventoryService) { }
 
@@ -41,7 +42,7 @@ export class Inventory implements OnInit {
   }
 
   loadInventory() {
-    this.inventoryService.getInventory().subscribe((res) => {
+    this.inventoryService.getInventory(this.searchTerm).subscribe((res) => {
       this.items.set(res);
     });
   }
@@ -103,6 +104,10 @@ export class Inventory implements OnInit {
         }
       });
 
+  }
+
+  searchInventory() {
+    this.loadInventory();
   }
 
 }
